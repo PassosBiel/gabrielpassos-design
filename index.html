@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Passos Design</title>
+<meta name="description" content="Logo, identidade visual, posts e banners para marcas que querem ser lembradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e direto, um estúdio pequeno mostrando trabalho, sem enrolação
+   IDEA: uma parede de galeria; cada case é um quadro pendurado na cor da própria marca
+   PICTURE: no topo, três capas penduradas como quadros, levemente tortas, com sombra de parede
+   COLOUR and TYPE: parede branca, tinta preta, azul elétrico de acento; Unbounded pros títulos, Inter no texto
+   LAYOUT: faixas de largura total, uma por case, galeria que rola pro lado; serviços e contato no fim */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#101012);--ink:light-dark(#121214,#efeee9);--mut:light-dark(#5d5d63,#a3a3aa);--line:light-dark(#dcdcd8,#2a2a2f);--acc:#2340ff;--card:light-dark(#fff,#18181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,104px)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo span{font-family:Inter,sans-serif;font-weight:500;color:var(--mut)}
+nav .links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border:0;border-radius:2px;cursor:pointer;font-size:16px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+.hero h1{font-size:clamp(36px,5vw,64px)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:18px;color:var(--mut);max-width:34em;margin:22px 0 30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.wall{position:relative;aspect-ratio:6/5}
+.frame{position:absolute;background:#fff;padding:10px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 22px 40px -12px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame img{width:100%}
+.frame.a{width:58%;left:2%;top:4%;transform:rotate(-3deg)}
+.frame.b{width:50%;right:0;top:0;transform:rotate(2.5deg);z-index:2}
+.frame.c{width:52%;left:24%;bottom:0;transform:rotate(-1deg);z-index:3}
+.wall:hover .frame.a{transform:rotate(-4deg) translate(-8px,-4px)}.wall:hover .frame.b{transform:rotate(3.5deg) translate(8px,-6px)}
+.facts{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:8px;color:var(--mut);font-size:15px}
+.facts b{display:block;color:var(--ink);font-family:Unbounded,sans-serif;font-size:22px}
+/* cases */
+.case{color:var(--c-ink);background:var(--c-bg)}
+.case-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:36px}
+.case h2{font-size:clamp(32px,4.4vw,52px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:5px 10px;border-radius:2px;background:var(--c-acc);color:var(--c-on);margin-bottom:16px}
+.case p{margin:0;max-width:36em;opacity:.88}
+.case .what{margin-top:14px;font-size:14px;opacity:.75}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 20px;scrollbar-width:thin;max-width:100vw}
+.rail button{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;height:clamp(300px,46vw,520px)}
+.rail button img{height:100%;width:auto;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.rail-nav{display:flex;gap:8px;justify-content:flex-end}
+.rail-nav button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.c-noheart{--c-bg:#0a0a0a;--c-ink:#f2eef0;--c-acc:#ff008b;--c-on:#fff}
+.c-pouso{--c-bg:#b8532b;--c-ink:#f4eadb;--c-acc:#2b1a12;--c-on:#f4eadb}
+.c-tranco{--c-bg:#121212;--c-ink:#f1ede6;--c-acc:#ff4a1c;--c-on:#121212}
+.c-posts{--c-bg:#2340ff;--c-ink:#fff;--c-acc:#c8ff3d;--c-on:#121214}
+/* serviços */
+.sec-title{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+.lead{color:var(--mut);max-width:40em;margin:0 0 36px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+.svc article{background:var(--card);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:10px}
+.svc h3{font-size:20px}
+.svc ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.price b{font-family:Unbounded,sans-serif;font-size:24px;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;counter-reset:s}
+.steps div{border-top:4px solid var(--ink);padding-top:16px}
+.steps div::before{counter-increment:s;content:counter(s);font-family:Unbounded,sans-serif;font-weight:800;font-size:36px;color:var(--acc);display:block;line-height:1;margin-bottom:10px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(32px,5vw,60px)}
+.contact p{opacity:.75;margin:16px 0 0}
+.contact .btns{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.contact .btn.ghost{color:var(--bg);box-shadow:inset 0 0 0 2px var(--bg)}
+footer{padding:28px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,8,10,.92)}
+dialog img{max-width:96vw;max-height:86vh;width:auto;height:auto;margin:auto}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;padding:12px 0 0}
+dialog .bar button{min-width:48px;height:48px;background:#fff;color:#111;border:0;font-size:18px;cursor:pointer;border-radius:2px;padding:0 14px;font-weight:600}
+@media(max-width:820px){.hero,.case-head,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .wall{order:-1;max-width:560px}nav .links{display:none}}
+@media(max-width:600px){.rail button{height:62vw}.facts b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#topo">gabriel passos <span>design</span></a>
+  <div class="links"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a></div>
+  <a class="btn" href="#contato">Pedir orçamento</a>
+</div></nav>
+
+<header class="wrap hero" id="topo">
+  <div>
+    <h1>Logo, identidade e posts para marcas que querem ser <em>lembradas</em>.</h1>
+    <p>Sou o Gabriel, designer. Crio a cara da sua marca e mantenho o Instagram, o site e os anúncios falando a mesma língua. Primeiras opções em até 1 dia, muitas vezes em menos de 6 horas.</p>
+    <div class="ctas"><a class="btn" href="#contato">Pedir orçamento</a><a class="btn ghost" href="#trabalhos">Ver trabalhos</a></div>
+  </div>
+  <div class="wall" aria-hidden="true">
+    <div class="frame a"><img src="img/pouso-00.webp" alt=""></div>
+    <div class="frame b"><img src="img/noheart-03.webp" alt=""></div>
+    <div class="frame c"><img src="img/tranco-00.webp" alt=""></div>
+  </div>
+</header>
+<div class="wrap"><div class="facts">
+  <div><b>4 cases</b>identidade, social e banner</div>
+  <div><b>3 opções</b>de logo em toda proposta</div>
+  <div><b>2 ajustes</b>inclusos, sem custo</div>
+  <div><b>100% vetor</b>nítido do ícone ao outdoor</div>
+  <div><b>Pix ou cartão</b>parcelamento a combinar</div>
+</div></div>
+
+<main id="trabalhos"></main>
+
+<section class="band wrap" id="servicos" style="padding-inline:max(5vw,16px)">
+  <h2 class="sec-title">Serviços</h2>
+  <p class="lead">Preço fechado antes de começar. Pix ou cartão, com parcelamento combinado com você.</p>
+  <div class="svc" id="svc"></div>
+  <p class="note">Valores de referência. Projetos maiores ou urgentes recebem proposta própria.</p>
+</section>
+
+<section class="band wrap" id="processo" style="padding-top:0">
+  <h2 class="sec-title">Como funciona</h2>
+  <p class="lead">Tudo pelo WhatsApp, rápido e direto. Se preferir uma chamada pra explicar a ideia, a gente marca também.</p>
+  <div class="steps">
+    <div><h3>Briefing</h3><p>Você conta sobre o negócio, o público e o que gosta. Leva uns 10 minutos.</p></div>
+    <div><h3>Primeiras opções</h3><p>Em até 1 dia (muitas vezes em menos de 6 horas) chegam as propostas, já aplicadas em post, cartão ou fachada.</p></div>
+    <div><h3>Ajustes</h3><p>Duas rodadas de ajuste inclusas. A gente refina até ficar com a sua cara.</p></div>
+    <div><h3>Entrega</h3><p>Tudo vetorizado em alta qualidade: logo em todas as versões, cores, fontes e artes em SVG, PDF e PNG.</p></div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Bora dar cara pra sua marca?</h2>
+      <p>Me chama e me conta o que você precisa. Respondo no mesmo dia.</p>
+    </div>
+    <div class="btns" id="ctas"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Gabriel Passos Design</span><span>Marcas marcadas como “projeto conceitual” foram criadas para este portfólio.</span></div></footer>
+
+<dialog id="lb" aria-label="Imagem ampliada">
+  <img id="lbimg" alt="">
+  <div class="bar"><button id="lbprev" aria-label="Anterior">←</button><span id="lbcap"></span><span><button id="lbnext" aria-label="Próxima">→</button> <button id="lbclose">Fechar</button></span></div>
+</dialog>
+
+<script>
+{
+const CONTATO={whatsapp:'',instagram:'',email:''}; // preencher quando as contas existirem
+
+const CASES=[
+ {id:'noheart',cls:'c-noheart',tag:'Cliente real',name:'NoHeart',kind:'Marca de streetwear',
+  text:'Redesenho do símbolo, sistema de cores e a campanha de lançamento do Drop 001 no Instagram: feed em preto e branco com rosa de assinatura, frases de manifesto e stories de contagem.',
+  what:'Logo · Paleta · Tipografia · Campanha Instagram · Stories',
+  imgs:[['noheart-00','Manual da marca: logo, cores, tipografia e aplicações'],['noheart-01','Versões do ícone para perfil e cabeçalho do site'],['noheart-02','Post de manifesto'],['noheart-03','Post de produto'],['noheart-04','Post de lançamento do Drop 001'],['noheart-05','Post de processo'],['noheart-06','Post de manifesto'],['noheart-07','Post de manifesto'],['noheart-08','Story de contagem para o lançamento']]},
+ {id:'pouso',cls:'c-pouso',tag:'Projeto conceitual',name:'Pouso',kind:'Cafeteria de café especial',
+  text:'Pouso é o lugar de parada dos tropeiros nas estradas de Minas. O símbolo junta o arco das portas coloniais com a fenda do grão de café: uma porta entreaberta que também é grão.',
+  what:'Logo · Identidade visual · Embalagem · Posts · Story · Banner',
+  imgs:[['pouso-00','Embalagem, copo e cartões'],['pouso-01','Prancha da identidade visual'],['pouso-02','Mockup de embalagem, copo e cartão'],['pouso-03','Post de lançamento de grão'],['pouso-04','Post de promoção'],['pouso-05','Post de ambiente'],['pouso-06','Story da torra aberta'],['pouso-07','Banner do site']]},
+ {id:'tranco',cls:'c-tranco',tag:'Projeto conceitual',name:'Tranco',kind:'Studio de força e condicionamento',
+  text:'De “aguentar o tranco” e “pegar no tranco”. Um corte seco que empurra a metade de cima pra frente vira o símbolo, o grafismo dos títulos e a assinatura de cada peça.',
+  what:'Logo · Identidade visual · Fachada · Uniforme · Posts · Story · Banner',
+  imgs:[['tranco-00','Posts e logo do studio'],['tranco-01','Prancha da identidade visual'],['tranco-02','Fachada com letreiro'],['tranco-03','Camiseta, garrafa e cartão'],['tranco-04','Post de aula experimental'],['tranco-05','Post do desafio 30 dias'],['tranco-06','Post de horários da semana'],['tranco-07','Story de turma nova'],['tranco-08','Banner do site']]},
+ {id:'posts',cls:'c-posts',tag:'Projetos conceituais',name:'Posts & banners',kind:'Sete nichos, sete estilos',
+  text:'Hamburgueria, imobiliária, pet shop, clínica de estética, loja de roupa, canal de finanças e consultoria. Cada peça no tom do negócio: do promocional gritante ao institucional elegante.',
+  what:'Posts · Stories · Carrossel · Banner de site · Thumbnail · Capa de LinkedIn · Flyer',
+  imgs:[['posts-00','Mosaico das peças'],['posts-01','Hamburgueria: post de promoção'],['posts-02','Hamburgueria: story de delivery'],['posts-03','Imobiliária: lançamento'],['posts-04','Imobiliária: carrossel, lâmina 1'],['posts-05','Imobiliária: carrossel, lâmina 2'],['posts-06','Pet shop: Black Friday'],['posts-07','Clínica de estética: institucional'],['posts-08','Evento: flyer'],['posts-09','Loja de roupa: banner de site'],['posts-10','Canal de finanças: thumbnail'],['posts-11','Consultoria: capa de LinkedIn']]}
+];
+const SVC=[
+ {t:'Logo',d:['3 opções de logo','2 rodadas de ajuste','Versões colorida, preta e branca','Vetorizado: SVG, PDF e PNG'],p:'R$ 300'},
+ {t:'Identidade visual',d:['Logo + símbolo','Paleta de cores e fontes','Mini manual da marca','3 aplicações (post, cartão, fachada)'],p:'R$ 900'},
+ {t:'Posts para Instagram',d:['Post avulso, carrossel ou story','Pacote de 12 posts por mês: R$ 500','Textos curtos inclusos','Formato certo de cada rede'],p:'R$ 50'},
+ {t:'Banner e capa',d:['Banner de site e loja virtual','Thumbnail de YouTube','Capa de LinkedIn e Facebook','Flyer de evento'],p:'R$ 90'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('trabalhos').innerHTML=CASES.map(c=>`
+<section class="case band ${c.cls}" id="${c.id}">
+  <div class="wrap case-head">
+    <div><span class="tag">${esc(c.tag)}</span><h2>${esc(c.name)}</h2><p style="margin-top:10px">${esc(c.kind)}</p></div>
+    <div><p>${esc(c.text)}</p><p class="what">${esc(c.what)}</p></div>
+  </div>
+  <div class="rail" data-case="${c.id}">${c.imgs.map((m,i)=>`<button data-i="${i}" aria-label="Ampliar: ${esc(m[1])}"><img src="img/${m[0]}.webp" alt="${esc(m[1])}" loading="lazy"></button>`).join('')}</div>
+  <div class="wrap rail-nav"><button data-dir="-1" aria-label="Voltar">←</button><button data-dir="1" aria-label="Avançar">→</button></div>
+</section>`).join('');
+
+document.getElementById('svc').innerHTML=SVC.map(s=>`<article><h3>${esc(s.t)}</h3><ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="price">a partir de <b>${esc(s.p)}</b></div></article>`).join('');
+
+const ctas=[];
+if(CONTATO.whatsapp) ctas.push(`<a class="btn" href="https://wa.me/${esc(CONTATO.whatsapp)}?text=${encodeURIComponent('Oi! Vi o portfólio e quero um orçamento.')}">Chamar no WhatsApp</a>`);
+if(CONTATO.instagram) ctas.push(`<a class="btn ghost" href="https://instagram.com/${esc(CONTATO.instagram)}">@${esc(CONTATO.instagram)}</a>`);
+if(CONTATO.email) ctas.push(`<span>${esc(CONTATO.email)}</span>`);
+if(!ctas.length) ctas.push('<a class="btn" href="#topo">Contato em breve</a>');
+document.getElementById('ctas').innerHTML=ctas.join('');
+
+document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('click',()=>{
+  const rail=b.closest('.case').querySelector('.rail');
+  rail.scrollBy({left:Number(b.dataset.dir)*rail.clientWidth*0.8,behavior:'smooth'});
+}));
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+let cur=null,idx=0;
+function show(){const m=cur.imgs[idx];lbimg.src=`img/${m[0]}.webp`;lbimg.alt=m[1];lbcap.textContent=`${cur.name} — ${m[1]} (${idx+1}/${cur.imgs.length})`;}
+function step(d){if(!cur)return;idx=(idx+d+cur.imgs.length)%cur.imgs.length;show();}
+document.querySelectorAll('.rail button').forEach(b=>b.addEventListener('click',()=>{
+  cur=CASES.find(c=>c.id===b.parentElement.dataset.case);idx=Number(b.dataset.i);show();
+  try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+}));
+document.getElementById('lbprev').addEventListener('click',()=>step(-1));
+document.getElementById('lbnext').addEventListener('click',()=>step(1));
+document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+}
+</script>
+</body>
+</html>
