@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabriel Passos Design</title>
 <meta name="description" content="Logo, identidade visual, posts e banners para marcas que querem ser lembradas.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +17,7 @@
    PICTURE: no topo, três capas penduradas como quadros, levemente tortas, com sombra de parede
    COLOUR and TYPE: parede branca, tinta preta, azul elétrico de acento; Unbounded pros títulos, Inter no texto
    LAYOUT: faixas de largura total, uma por case, galeria que rola pro lado; serviços e contato no fim */
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#101012);--ink:light-dark(#121214,#efeee9);--mut:light-dark(#5d5d63,#a3a3aa);--line:light-dark(#dcdcd8,#2a2a2f);--acc:#2340ff;--card:light-dark(#fff,#18181b)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#101012);--ink:light-dark(#121214,#efeee9);--mut:light-dark(#5d5d63,#a3a3aa);--line:light-dark(#dcdcd8,#2a2a2f);--acc:#ff2e7e;--card:light-dark(#fff,#18181b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -28,6 +31,7 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
 .logo{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo span{font-family:Inter,sans-serif;font-weight:500;color:var(--mut)}
+.logo .gp{width:30px;height:30px;flex:none}
 nav .links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
 nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
 nav .links a:hover{color:var(--acc)}
@@ -65,7 +69,7 @@ nav .links a:hover{color:var(--acc)}
 .c-noheart{--c-bg:#0a0a0a;--c-ink:#f2eef0;--c-acc:#ff008b;--c-on:#fff}
 .c-pouso{--c-bg:#b8532b;--c-ink:#f4eadb;--c-acc:#2b1a12;--c-on:#f4eadb}
 .c-tranco{--c-bg:#121212;--c-ink:#f1ede6;--c-acc:#ff4a1c;--c-on:#121212}
-.c-posts{--c-bg:#2340ff;--c-ink:#fff;--c-acc:#c8ff3d;--c-on:#121214}
+.c-posts{--c-bg:#ff2e7e;--c-ink:#14151a;--c-acc:#14151a;--c-on:#fff}
 /* serviços */
 .sec-title{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
 .lead{color:var(--mut);max-width:40em;margin:0 0 36px}
@@ -103,7 +107,7 @@ dialog .bar button{min-width:48px;height:48px;background:#fff;color:#111;border:
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#topo">gabriel passos <span>design</span></a>
+  <a class="logo" href="#topo"><svg class="gp" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M167.62 161.4A54 54 0 1 1 97 81.45L97 37.59A94 94 0 1 0 213.47 161.4L220 161.4L220 127L154.2 127L154.2 161.4Z"/><path fill="#FF2E7E" fill-rule="evenodd" d="M148 31L104 31L104 75L148 75L148 59L189.03 59A18 18 0 1 0 192.66 40.91A17.96 17.96 0 0 0 189.03 47L148 47Z"/></svg>gabriel passos <span>design</span></a>
   <div class="links"><a href="#trabalhos">Trabalhos</a><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#contato">Contato</a></div>
   <a class="btn" href="#contato">Pedir orçamento</a>
 </div></nav>
